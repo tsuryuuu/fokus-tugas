@@ -30,6 +30,19 @@
     return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
   }
 
+  function formatTime(ts) {
+    try {
+      return new Date(ts).toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    } catch (e) {
+      return "";
+    }
+  }
+
   function isValidTask(task) {
     return (
       task &&
@@ -223,6 +236,8 @@
         editInput.select();
       }, 0);
     } else {
+      var main = document.createElement("div");
+      main.className = "task-main";
       var text = document.createElement("span");
       text.className = "task-text";
       text.textContent = task.text;
@@ -230,7 +245,17 @@
         editingId = task.id;
         render();
       });
-      li.appendChild(text);
+      main.appendChild(text);
+      var meta = document.createElement("div");
+      meta.className = "task-meta";
+      var dot = document.createElement("span");
+      dot.className = "priority-dot";
+      meta.appendChild(dot);
+      var time = document.createElement("span");
+      time.textContent = formatTime(task.createdAt);
+      meta.appendChild(time);
+      main.appendChild(meta);
+      li.appendChild(main);
     }
 
     var actions = document.createElement("div");
@@ -240,7 +265,7 @@
       var editBtn = document.createElement("button");
       editBtn.type = "button";
       editBtn.className = "icon-btn edit";
-      editBtn.textContent = "Edit";
+      editBtn.innerHTML = '<i data-lucide="pencil"></i> Edit';
       editBtn.setAttribute("aria-label", "Edit tugas: " + task.text);
       editBtn.addEventListener("click", function () {
         editingId = task.id;
@@ -280,6 +305,9 @@
       taskList.appendChild(buildTaskItem(task));
     });
     updateEmptyState(visibleTasks);
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
   }
 
   taskForm.addEventListener("submit", function (event) {
@@ -327,4 +355,7 @@
   loadState();
   notesArea.value = state.notes;
   render();
+  if (window.lucide && typeof window.lucide.createIcons === "function") {
+    window.lucide.createIcons();
+  }
 })();

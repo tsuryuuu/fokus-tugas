@@ -4,18 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FokusTugas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
 <body>
   <header class="app-header">
-    <h1>FokusTugas</h1>
-    <p class="tagline">Kelola tugas harian dan catatan cepat, tetap fokus.</p>
+    <div class="brand">
+      <span class="brand-icon"><i data-lucide="target"></i></span>
+      <div>
+        <h1>FokusTugas</h1>
+        <p class="tagline">Kelola tugas harian dan catatan cepat, tetap fokus.</p>
+      </div>
+    </div>
   </header>
 
   <main class="app-layout">
     <section class="panel tasks-panel" aria-labelledby="tasks-heading">
       <div class="panel-head">
-        <h2 id="tasks-heading">Tugas</h2>
+        <h2 id="tasks-heading"><i data-lucide="list-checks"></i> Tugas</h2>
         <p id="task-counter" class="task-counter" aria-live="polite">0 tugas aktif</p>
       </div>
 
@@ -28,13 +37,21 @@
           placeholder="Apa yang perlu dikerjakan?"
           maxlength="200"
         >
-        <button type="submit" class="btn btn-primary">Tambah</button>
+        <button type="submit" class="btn btn-primary">
+          <i data-lucide="plus"></i> Tambah
+        </button>
       </form>
 
       <div class="filters" role="group" aria-label="Filter tugas">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
-        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Belum Selesai</button>
-        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Selesai</button>
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+          <i data-lucide="layers"></i> Semua
+        </button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">
+          <i data-lucide="circle"></i> Belum Selesai
+        </button>
+        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">
+          <i data-lucide="check-circle-2"></i> Selesai
+        </button>
       </div>
 
       <ul id="task-list" class="task-list" aria-live="polite"></ul>
@@ -43,7 +60,7 @@
 
     <aside class="panel notes-panel" aria-labelledby="notes-heading">
       <div class="panel-head">
-        <h2 id="notes-heading">Quick Notes</h2>
+        <h2 id="notes-heading"><i data-lucide="sticky-note"></i> Quick Notes</h2>
         <span id="notes-status" class="notes-status" aria-live="polite"></span>
       </div>
       <label for="notes-area" class="sr-only">Catatan cepat</label>
