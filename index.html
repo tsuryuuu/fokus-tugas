@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FokusTugas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>FokusTugas</h1>
+    <p class="tagline">Kelola tugas harian dan catatan cepat, tetap fokus.</p>
+  </header>
+
+  <main class="app-layout">
+    <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+      <div class="panel-head">
+        <h2 id="tasks-heading">Tugas</h2>
+        <p id="task-counter" class="task-counter" aria-live="polite">0 tugas aktif</p>
+      </div>
+
+      <form id="task-form" class="task-form" autocomplete="off">
+        <label for="task-input" class="sr-only">Tambah tugas baru</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          placeholder="Apa yang perlu dikerjakan?"
+          maxlength="200"
+        >
+        <button type="submit" class="btn btn-primary">Tambah</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tugas">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Belum Selesai</button>
+        <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Selesai</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state" hidden></p>
+    </section>
+
+    <aside class="panel notes-panel" aria-labelledby="notes-heading">
+      <div class="panel-head">
+        <h2 id="notes-heading">Quick Notes</h2>
+        <span id="notes-status" class="notes-status" aria-live="polite"></span>
+      </div>
+      <label for="notes-area" class="sr-only">Catatan cepat</label>
+      <textarea
+        id="notes-area"
+        class="notes-area"
+        placeholder="Tulis catatan cepat di sini..."
+        spellcheck="true"
+      ></textarea>
+    </aside>
+  </main>
+
+  <script defer src="script.js"></script>
+</body>
+</html>
